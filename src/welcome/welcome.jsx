@@ -1,65 +1,17 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
-import { identity } from "deso-protocol";
+import { createRoot } from "react-dom/client";
 
-const Welcome = () => {
+function Welcome() {
   return (
-    <>
-      <style>{`
-        .welcome-container {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          height: 100vh;
-          background-color: #f3f4f6;
-        }
-
-        .welcome-title {
-          font-size: 2rem;
-          font-weight: bold;
-          color: #2d3748;
-          margin-bottom: 2rem;
-        }
-
-        .login-container {
-          background-color: white;
-          box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-          padding: 2rem;
-          border-radius: 0.5rem;
-          margin-bottom: 1rem;
-        }
-
-        .login-button {
-          background-color: #4299e1;
-          color: white;
-          font-weight: bold;
-          padding: 0.5rem 1rem;
-          border-radius: 0.25rem;
-          transition: background-color 0.3s;
-        }
-
-        .login-button:hover {
-          background-color: #2b6cb0;
-        }
-      `}</style>
-      <div className="welcome-container">
-        <h1 className="welcome-title">Welcome to WaverlyApp</h1>
-        <div className="login-container">
-          <button className="login-button" onClick={() => identity.login()}>
-            Login/Signup
-          </button>
-        </div>
-      </div>
-    </>
-  );
-};
-
-const rootElement = document.getElementById("root");
-if (rootElement) {
-  ReactDOM.createRoot(rootElement).render(
-    <React.StrictMode>
-      <Welcome />
-    </React.StrictMode>
+    <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#070812", color: "#f8fafc", fontFamily: "system-ui, sans-serif", padding: 24 }}>
+      <section style={{ maxWidth: 560, border: "1px solid rgba(255,255,255,.12)", borderRadius: 28, padding: 32, background: "linear-gradient(180deg,#111827,#0f172a)" }}>
+        <p style={{ color: "#ffb86b", fontWeight: 800, letterSpacing: ".12em", textTransform: "uppercase" }}>Waverly 3.0</p>
+        <h1 style={{ fontSize: 42, margin: "8px 0" }}>Your modern DeSo companion is ready.</h1>
+        <p style={{ color: "#cbd5e1", lineHeight: 1.6 }}>Open the extension popup to view DeSo profiles, recent posts, detected links, and preferred-app shortcuts. Write actions are intentionally paused until a current DeSo Identity flow is connected.</p>
+      </section>
+    </main>
   );
 }
+
+const rootElement = document.getElementById("root");
+if (rootElement) createRoot(rootElement).render(<Welcome />);

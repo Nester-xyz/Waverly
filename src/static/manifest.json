@@ -1,19 +1,28 @@
 {
-  "name": "Waverly - a decentralized social app",
-  "description": "A Decentralized Social Chrome Extension App to put & tip contents as well as mint NFTs on-chain!",
-  "version": "2.14",
+  "name": "Waverly - DeSo companion",
+  "description": "A modern DeSo companion extension for profiles, posts, and quick actions.",
+  "version": "3.0.0",
+  "manifest_version": 3,
   "icons": {
     "16": "./favicon_io/favicon-16x16.png",
     "32": "./favicon_io/favicon-32x32.png",
     "128": "./favicon_io/favicon-128x128.png"
   },
-  "manifest_version": 3,
   "action": {
-    "default_title": "WaverlyApp - a deso extension"
+    "default_title": "Waverly",
+    "default_popup": "popup.html"
   },
-  "permissions": ["storage", "activeTab", "scripting"],
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://node.deso.org/*"],
   "background": {
     "service_worker": "background.js",
     "type": "module"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["desoDetector.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }
